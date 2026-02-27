@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basit Hussain | Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0a1628;
+  --slate: #1e3a5f;
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --cream: #f8f5ef;
+  --white: #ffffff;
+  --gray: #8892a4;
+  --light: #e8ecf2;
+  --text: #1a2744;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Outfit',sans-serif; background:var(--cream); color:var(--text); overflow-x:hidden; }
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-thumb { background:var(--gold); border-radius:2px; }
+
+/* ===== NAV ===== */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:9999;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 60px; height:70px;
+  background:rgba(248,245,239,0.95);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(201,168,76,0.25);
+  box-shadow:0 2px 20px rgba(0,0,0,0.06);
+}
+.nav-logo {
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem; font-weight:700; color:var(--navy);
+}
+.nav-logo em { font-style:normal; color:var(--gold); }
+.nav-links { display:flex; list-style:none; gap:32px; align-items:center; }
+.nav-links li a {
+  font-size:0.78rem; font-weight:600; color:var(--gray);
+  text-decoration:none; letter-spacing:1px; text-transform:uppercase;
+  transition:color 0.2s; cursor:pointer; border:none; background:none;
+}
+.nav-links li a:hover { color:var(--gold); }
+.nav-cta {
+  background:var(--navy) !important; color:var(--cream) !important;
+  padding:8px 20px; border-radius:5px; letter-spacing:0.5px !important;
+}
+.nav-cta:hover { background:var(--slate) !important; color:var(--gold-light) !important; }
+
+/* ===== HERO ===== */
+#hero { min-height:100vh; display:grid; grid-template-columns:55% 45%; padding-top:70px; }
+
+.hero-left {
+  background:var(--navy);
+  display:flex; flex-direction:column; justify-content:center;
+  padding:80px 64px; position:relative; overflow:hidden;
+}
+.hero-left::before {
+  content:''; position:absolute;
+  width:600px; height:600px;
+  background:radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 65%);
+  top:-200px; right:-200px; pointer-events:none;
+}
+.hero-tag {
+  display:inline-flex; align-items:center; gap:12px;
+  color:var(--gold); font-size:0.72rem; font-weight:600;
+  letter-spacing:3px; text-transform:uppercase; margin-bottom:24px;
+  opacity:0; animation:slideIn 0.6s 0.1s ease forwards;
+}
+.hero-tag::before { content:''; width:28px; height:1px; background:var(--gold); }
+h1.hero-name {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3.2rem,5.5vw,6rem);
+  font-weight:900; color:var(--white);
+  line-height:0.95; letter-spacing:-2px; margin-bottom:22px;
+  opacity:0; animation:slideIn 0.6s 0.2s ease forwards;
+}
+h1.hero-name em {
+  display:block; font-style:italic; font-weight:400;
+  color:var(--gold); font-size:0.52em; letter-spacing:0px;
+  margin-top:8px; line-height:1.4;
+}
+.hero-desc {
+  font-size:0.97rem; color:rgba(255,255,255,0.52);
+  line-height:1.85; max-width:400px; margin-bottom:40px; font-weight:300;
+  opacity:0; animation:slideIn 0.6s 0.3s ease forwards;
+}
+.hero-btns {
+  display:flex; gap:14px;
+  opacity:0; animation:slideIn 0.6s 0.4s ease forwards;
+}
+.btn-primary {
+  background:var(--gold); color:var(--navy);
+  padding:13px 28px; border:none; border-radius:5px;
+  font-family:'Outfit',sans-serif; font-size:0.82rem; font-weight:700;
+  cursor:pointer; transition:all 0.25s; letter-spacing:0.3px;
+}
+.btn-primary:hover { background:var(--gold-light); transform:translateY(-2px); box-shadow:0 8px 24px rgba(201,168,76,0.4); }
+.btn-outline {
+  background:transparent; color:rgba(255,255,255,0.65);
+  padding:13px 28px; border:1px solid rgba(255,255,255,0.18); border-radius:5px;
+  font-family:'Outfit',sans-serif; font-size:0.82rem; font-weight:500;
+  cursor:pointer; transition:all 0.25s;
+}
+.btn-outline:hover { border-color:var(--gold); color:var(--gold); }
+
+.hero-right {
+  background:var(--cream);
+  display:flex; flex-direction:column; justify-content:center;
+  padding:60px 50px; gap:18px;
+}
+.stat-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.stat-box {
+  background:var(--white); border:1px solid var(--light);
+  border-radius:12px; padding:26px 22px;
+  position:relative; overflow:hidden;
+  opacity:0; animation:fadeUp 0.5s ease forwards;
+}
+.stat-box:nth-child(1){animation-delay:0.35s}
+.stat-box:nth-child(2){animation-delay:0.45s}
+.stat-box:nth-child(3){animation-delay:0.55s}
+.stat-box:nth-child(4){animation-delay:0.65s}
+.stat-box::before {
+  content:''; position:absolute; top:0; left:0;
+  width:3px; height:100%; background:var(--gold);
+}
+.stat-num {
+  font-family:'Playfair Display',serif;
+  font-size:2.6rem; font-weight:900; color:var(--navy); line-height:1; margin-bottom:5px;
+}
+.stat-lbl { font-size:0.72rem; color:var(--gray); font-weight:600; text-transform:uppercase; letter-spacing:0.5px; }
+
+.award-box {
+  background:linear-gradient(135deg, var(--navy), var(--slate));
+  border-radius:12px; padding:20px 24px;
+  display:flex; align-items:center; gap:16px;
+  opacity:0; animation:fadeUp 0.5s ease forwards;
+}
+.award-box:nth-of-type(1){animation-delay:0.75s}
+.award-box:nth-of-type(2){animation-delay:0.85s}
+.award-icon { font-size:2rem; flex-shrink:0; }
+.award-title {
+  font-family:'Playfair Display',serif;
+  font-size:0.92rem; font-weight:700; color:var(--gold-light); margin-bottom:3px;
+}
+.award-sub { font-size:0.76rem; color:rgba(255,255,255,0.42); font-weight:300; }
+
+/* ===== COMMON SECTION ===== */
+.section { padding:96px 64px; }
+.sec-label {
+  display:inline-flex; align-items:center; gap:12px;
+  font-size:0.7rem; font-weight:700; letter-spacing:3px;
+  text-transform:uppercase; color:var(--gold); margin-bottom:12px;
+}
+.sec-label::after { content:''; width:44px; height:1px; background:var(--gold); }
+.sec-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,3.5vw,3rem); font-weight:700;
+  color:var(--navy); line-height:1.15; letter-spacing:-1px;
+  margin-bottom:52px;
+}
+
+/* ===== SKILLS ===== */
+#skills { background:var(--navy); padding:96px 64px; }
+#skills .sec-title { color:var(--white); }
+.skills-wrap { display:grid; grid-template-columns:1fr 2fr; gap:60px; }
+.skills-intro { font-size:0.93rem; color:rgba(255,255,255,0.45); line-height:1.95; font-weight:300; }
+.skills-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.sk-card {
+  background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07);
+  border-radius:10px; padding:20px;
+  transition:all 0.3s;
+}
+.sk-card:hover { background:rgba(201,168,76,0.07); border-color:rgba(201,168,76,0.28); transform:translateY(-3px); }
+.sk-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.sk-name { font-size:0.88rem; font-weight:600; color:var(--white); }
+.sk-pct { font-family:'Playfair Display',serif; font-size:0.95rem; font-weight:700; color:var(--gold); }
+.sk-bar { height:3px; background:rgba(255,255,255,0.07); border-radius:3px; overflow:hidden; }
+.sk-fill { height:100%; background:linear-gradient(90deg,var(--gold),var(--gold-light)); border-radius:3px; width:0; transition:width 1.4s cubic-bezier(0.4,0,0.2,1); }
+
+/* ===== EXPERIENCE ===== */
+#experience { background:var(--cream); padding:96px 64px; }
+.exp-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+.exp-card {
+  background:var(--white); border:1px solid var(--light);
+  border-radius:14px; padding:34px;
+  position:relative; overflow:hidden; transition:all 0.3s;
+}
+.exp-card:hover { box-shadow:0 18px 50px rgba(10,22,40,0.1); transform:translateY(-4px); }
+.exp-card::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  transform:scaleX(0); transform-origin:left; transition:transform 0.35s;
+}
+.exp-card:hover::after { transform:scaleX(1); }
+.exp-period { font-size:0.7rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
+.exp-role { font-family:'Playfair Display',serif; font-size:1.35rem; font-weight:700; color:var(--navy); margin-bottom:4px; }
+.exp-co { font-size:0.86rem; font-weight:500; color:var(--slate); margin-bottom:16px; }
+.exp-desc { font-size:0.85rem; color:var(--gray); line-height:1.82; font-weight:300; }
+.exp-badge {
+  display:inline-flex; align-items:center; gap:7px;
+  background:linear-gradient(135deg,#fff8e7,#ffefc0);
+  border:1px solid rgba(201,168,76,0.4); border-radius:100px;
+  padding:7px 15px; font-size:0.74rem; font-weight:700;
+  color:#8a6a00; margin-top:16px;
+}
+
+/* ===== PROJECTS ===== */
+#projects { background:var(--white); padding:96px 64px; }
+.proj-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.proj-card {
+  background:var(--cream); border:1px solid var(--light);
+  border-radius:14px; padding:32px 28px;
+  cursor:pointer; transition:all 0.3s; position:relative;
+}
+.proj-card:hover {
+  background:var(--navy); border-color:var(--navy);
+  transform:translateY(-6px); box-shadow:0 22px 55px rgba(10,22,40,0.18);
+}
+.proj-num {
+  font-family:'Playfair Display',serif; font-size:3.2rem; font-weight:900;
+  color:var(--light); line-height:1; margin-bottom:16px; transition:color 0.3s;
+}
+.proj-card:hover .proj-num { color:rgba(201,168,76,0.12); }
+.proj-tech { font-size:0.68rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:8px; }
+.proj-name {
+  font-family:'Playfair Display',serif; font-size:1.18rem; font-weight:700;
+  color:var(--navy); margin-bottom:11px; line-height:1.3; transition:color 0.3s;
+}
+.proj-card:hover .proj-name { color:var(--white); }
+.proj-desc { font-size:0.83rem; color:var(--gray); line-height:1.72; font-weight:300; transition:color 0.3s; margin-bottom:18px; }
+.proj-card:hover .proj-desc { color:rgba(255,255,255,0.48); }
+.proj-link { font-size:0.78rem; font-weight:700; color:var(--gold); letter-spacing:0.5px; transition:color 0.3s; }
+.proj-card:hover .proj-link { color:var(--gold-light); }
+
+/* ===== EDUCATION ===== */
+#education { background:var(--cream); padding:96px 64px; }
+.edu-wrap { display:grid; grid-template-columns:1fr 1fr; gap:56px; }
+.edu-list { display:flex; flex-direction:column; }
+.edu-item { display:flex; gap:22px; padding:24px 0; border-bottom:1px solid var(--light); }
+.edu-yr { font-size:0.75rem; font-weight:700; color:var(--gold); letter-spacing:1px; padding-top:2px; min-width:90px; white-space:nowrap; }
+.edu-deg { font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; color:var(--navy); margin-bottom:3px; }
+.edu-sch { font-size:0.82rem; color:var(--gray); font-weight:300; }
+.cert-box {
+  background:linear-gradient(135deg,var(--navy),var(--slate));
+  border-radius:16px; padding:44px;
+  display:flex; flex-direction:column; justify-content:center;
+  position:relative; overflow:hidden;
+}
+.cert-box::before { content:'🎓'; position:absolute; font-size:9rem; opacity:0.05; right:-15px; bottom:-20px; pointer-events:none; }
+.cert-lbl { font-size:0.68rem; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+.cert-name { font-family:'Playfair Display',serif; font-size:1.85rem; font-weight:700; color:var(--white); line-height:1.2; margin-bottom:9px; }
+.cert-org { font-size:0.88rem; color:rgba(255,255,255,0.42); font-weight:300; }
+
+/* ===== CONTACT ===== */
+#contact { background:var(--navy); padding:96px 64px; display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center; }
+#contact .sec-title { color:var(--white); margin-bottom:20px; }
+.contact-sub { font-size:0.93rem; color:rgba(255,255,255,0.42); line-height:1.85; font-weight:300; margin-bottom:32px; }
+.contact-list { display:flex; flex-direction:column; gap:12px; }
+.c-card {
+  display:flex; align-items:center; gap:16px;
+  background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07);
+  border-radius:10px; padding:17px 20px; cursor:pointer;
+  transition:all 0.25s;
+}
+.c-card:hover { background:rgba(201,168,76,0.08); border-color:rgba(201,168,76,0.3); transform:translateX(6px); }
+.c-icon {
+  width:40px; height:40px; background:rgba(201,168,76,0.1);
+  border-radius:8px; display:flex; align-items:center; justify-content:center;
+  font-size:1rem; flex-shrink:0;
+}
+.c-lbl { font-size:0.65rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold); margin-bottom:2px; }
+.c-val { font-size:0.86rem; color:rgba(255,255,255,0.62); font-weight:300; }
+
+/* ===== FOOTER ===== */
+footer { background:#050d1a; text-align:center; padding:24px; font-size:0.76rem; color:rgba(255,255,255,0.2); }
+footer b { color:var(--gold); font-weight:600; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes slideIn { from{opacity:0;transform:translateX(-28px)} to{opacity:1;transform:translateX(0)} }
+@keyframes fadeUp  { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+.reveal { opacity:0; transform:translateY(26px); transition:opacity 0.65s ease,transform 0.65s ease; }
+.reveal.show { opacity:1; transform:translateY(0); }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:960px){
+  nav{padding:0 20px;}
+  .nav-links{gap:14px;}
+  #hero{grid-template-columns:1fr;}
+  .hero-left,.hero-right{padding:50px 24px;}
+  .section,#skills,#experience,#projects,#education{padding:70px 24px;}
+  #contact{padding:70px 24px; grid-template-columns:1fr; gap:36px;}
+  .skills-wrap,.exp-grid,.proj-grid,.edu-wrap{grid-template-columns:1fr; gap:20px;}
+  .stat-row{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Basit <em>Hussain</em></div>
+  <ul class="nav-links">
+    <li><a onclick="nav('hero')">Home</a></li>
+    <li><a onclick="nav('skills')">Skills</a></li>
+    <li><a onclick="nav('experience')">Experience</a></li>
+    <li><a onclick="nav('projects')">Projects</a></li>
+    <li><a onclick="nav('education')">Education</a></li>
+    <li><a onclick="nav('contact')" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero" style="padding:0;">
+  <div class="hero-left">
+    <div class="hero-tag">Data Analyst &nbsp;·&nbsp; Karachi, Pakistan</div>
+    <h1 class="hero-name">
+      Basit<br>Hussain
+      <em>Turning Data Into Decisions</em>
+    </h1>
+    <p class="hero-desc">
+      Entry-level Data Analyst with 3+ years of pharma sales excellence.
+      I use SQL, Excel &amp; Python to uncover insights that drive real business results.
+    </p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="nav('projects')">View My Work</button>
+      <button class="btn-outline" onclick="nav('contact')">Get In Touch</button>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="stat-row">
+      <div class="stat-box"><div class="stat-num">3+</div><div class="stat-lbl">Years Experience</div></div>
+      <div class="stat-box"><div class="stat-num">2×</div><div class="stat-lbl">Best Seller</div></div>
+      <div class="stat-box"><div class="stat-num">3</div><div class="stat-lbl">Data Projects</div></div>
+      <div class="stat-box"><div class="stat-num">BS</div><div class="stat-lbl">Comp. Science</div></div>
+    </div>
+    <div class="award-box">
+      <div class="award-icon">🏆</div>
+      <div>
+        <div class="award-title">Best Seller of the Year 2025</div>
+        <div class="award-sub">International Award &nbsp;·&nbsp; Thailand &nbsp;·&nbsp; Highnoon Laboratories</div>
+      </div>
+    </div>
+    <div class="award-box">
+      <div class="award-icon">🥇</div>
+      <div>
+        <div class="award-title">Best Seller of the Year 2023</div>
+        <div class="award-sub">Award Trip &nbsp;·&nbsp; Baku, Azerbaijan &nbsp;·&nbsp; Scilife Pharma</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section id="skills">
+  <div class="reveal">
+    <div class="sec-label">Technical Skills</div>
+    <div class="sec-title">My Capabilities</div>
+  </div>
+  <div class="skills-wrap">
+    <p class="skills-intro reveal">
+      With a Computer Science foundation and hands-on experience in data-driven sales,
+      I bring technical proficiency and real-world business context to every analysis.
+      <br><br>
+      Currently completing my BS degree while actively applying data skills to solve real problems.
+    </p>
+    <div class="skills-grid">
+      <div class="sk-card reveal"><div class="sk-top"><span class="sk-name">🗄️ &nbsp;SQL</span><span class="sk-pct">80%</span></div><div class="sk-bar"><div class="sk-fill" data-w="80"></div></div></div>
+      <div class="sk-card reveal"><div class="sk-top"><span class="sk-name">📊 &nbsp;Excel</span><span class="sk-pct">85%</span></div><div class="sk-bar"><div class="sk-fill" data-w="85"></div></div></div>
+      <div class="sk-card reveal"><div class="sk-top"><span class="sk-name">🐍 &nbsp;Python</span><span class="sk-pct">70%</span></div><div class="sk-bar"><div class="sk-fill" data-w="70"></div></div></div>
+      <div class="sk-card reveal"><div class="sk-top"><span class="sk-name">📈 &nbsp;Data Viz</span><span class="sk-pct">75%</span></div><div class="sk-bar"><div class="sk-fill" data-w="75"></div></div></div>
+      <div class="sk-card reveal"><div class="sk-top"><span class="sk-name">🧠 &nbsp;Analytics</span><span class="sk-pct">90%</span></div><div class="sk-bar"><div class="sk-fill" data-w="90"></div></div></div>
+      <div class="sk-card reveal"><div class="sk-top"><span class="sk-name">🤝 &nbsp;Sales</span><span class="sk-pct">95%</span></div><div class="sk-bar"><div class="sk-fill" data-w="95"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE ===== -->
+<section id="experience" class="section">
+  <div class="reveal">
+    <div class="sec-label">Work History</div>
+    <div class="sec-title">Professional Experience</div>
+  </div>
+  <div class="exp-grid">
+    <div class="exp-card reveal">
+      <div class="exp-period">Dec 2024 — Present</div>
+      <div class="exp-role">Product Executive</div>
+      <div class="exp-co">Highnoon Laboratories &nbsp;·&nbsp; Medical Representative</div>
+      <div class="exp-desc">Managed territory sales and marketing for pharmaceutical products. Presented data-backed strategies to healthcare professionals. Conducted competitor and market analysis to support business decisions and drive growth.</div>
+      <div class="exp-badge">🏆 Best Seller 2025 &nbsp;·&nbsp; Thailand Trip</div>
+    </div>
+    <div class="exp-card reveal">
+      <div class="exp-period">Jan 2022 — Nov 2024</div>
+      <div class="exp-role">Medical Representative</div>
+      <div class="exp-co">Scilife Pharma</div>
+      <div class="exp-desc">Promoted pharmaceutical portfolio to doctors and healthcare providers. Consistently exceeded monthly targets and contributed to territory growth. Built strong networks and gathered market intelligence for strategic planning.</div>
+      <div class="exp-badge">🥇 Best Seller 2023 &nbsp;·&nbsp; Baku Trip</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section id="projects">
+  <div class="reveal">
+    <div class="sec-label">Portfolio</div>
+    <div class="sec-title">Data Projects</div>
+  </div>
+  <div class="proj-grid">
+    <div class="proj-card reveal" onclick="openGH('https://github.com/Basit52692/SQL-Sales-Analysis')">
+      <div class="proj-num">01</div>
+      <div class="proj-tech">SQL &nbsp;·&nbsp; Sales Analysis</div>
+      <div class="proj-name">SQL Sales Analysis</div>
+      <div class="proj-desc">Sales data analysis using SQL — querying, aggregating and uncovering key trends to drive smarter business decisions.</div>
+      <div class="proj-link">View on GitHub &nbsp;→</div>
+    </div>
+    <div class="proj-card reveal" onclick="openGH('https://github.com/Basit52692/Job-Analyzer')">
+      <div class="proj-num">02</div>
+      <div class="proj-tech">Python &nbsp;·&nbsp; Data Analysis</div>
+      <div class="proj-name">Job Analyzer</div>
+      <div class="proj-desc">Analyzes job market data to identify trends, in-demand skills and salary insights — helping job seekers make informed career decisions.</div>
+      <div class="proj-link">View on GitHub &nbsp;→</div>
+    </div>
+    <div class="proj-card reveal" onclick="openGH('https://github.com/Basit52692/Python-Sales-Analysis')">
+      <div class="proj-num">03</div>
+      <div class="proj-tech">Python &nbsp;·&nbsp; Pandas</div>
+      <div class="proj-name">Python Sales Analysis</div>
+      <div class="proj-desc">Sales performance analysis using Python and Pandas — cleaning, transforming and visualizing raw data into actionable insights.</div>
+      <div class="proj-link">View on GitHub &nbsp;→</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EDUCATION ===== -->
+<section id="education" class="section">
+  <div class="reveal">
+    <div class="sec-label">Background</div>
+    <div class="sec-title">Education &amp; Certifications</div>
+  </div>
+  <div class="edu-wrap">
+    <div class="edu-list">
+      <div class="edu-item reveal">
+        <div class="edu-yr">2022–2026</div>
+        <div><div class="edu-deg">BS Computer Science</div><div class="edu-sch">Federal Urdu University &nbsp;·&nbsp; Final Semester</div></div>
+      </div>
+      <div class="edu-item reveal">
+        <div class="edu-yr">2020</div>
+        <div><div class="edu-deg">Intermediate — Pre-Engineering</div><div class="edu-sch">PECHS Education Foundation College</div></div>
+      </div>
+      <div class="edu-item reveal">
+        <div class="edu-yr">2018</div>
+        <div><div class="edu-deg">Matriculation — General Science</div><div class="edu-sch">Al-Jouhar Grammar School</div></div>
+      </div>
+    </div>
+    <div class="cert-box reveal">
+      <div class="cert-lbl">Certification</div>
+      <div class="cert-name">AI &amp; Data Science Program</div>
+      <div class="cert-org">SMIT — Saylani Mass IT Training &nbsp;·&nbsp; Karachi</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="reveal">
+    <div class="sec-label">Let's Connect</div>
+    <div class="sec-title">Get In Touch</div>
+    <p class="contact-sub">Open to data analyst roles, internships, and freelance projects. Let's turn data into decisions together.</p>
+    <button class="btn-primary" onclick="nav('projects')">View My Projects</button>
+  </div>
+  <div class="contact-list reveal">
+    <div class="c-card" onclick="copyText('basithussain620@gmail.com', this)">
+      <div class="c-icon">📧</div>
+      <div><div class="c-lbl">Email</div><div class="c-val">basithussain620@gmail.com</div></div>
+    </div>
+    <div class="c-card" onclick="copyText('0317-2345680', this)">
+      <div class="c-icon">📞</div>
+      <div><div class="c-lbl">Phone</div><div class="c-val">0317-2345680</div></div>
+    </div>
+    <div class="c-card" onclick="openGH('https://github.com/Basit52692')">
+      <div class="c-icon">🐙</div>
+      <div><div class="c-lbl">GitHub</div><div class="c-val">github.com/Basit52692</div></div>
+    </div>
+    <div class="c-card">
+      <div class="c-icon">📍</div>
+      <div><div class="c-lbl">Location</div><div class="c-val">Karachi, Pakistan</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Crafted with care &nbsp;·&nbsp; <b>Basit Hussain</b> &nbsp;·&nbsp; Data Analyst &nbsp;·&nbsp; Karachi 2025
+</footer>
+
+<script>
+/* ─── Navigation ─── */
+function nav(id) {
+  var el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+/* ─── Open GitHub links ─── */
+function openGH(url) {
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
+
+/* ─── Copy to clipboard (for email/phone) ─── */
+function copyText(text, el) {
+  navigator.clipboard.writeText(text).then(function() {
+    var val = el.querySelector('.c-val');
+    var orig = val.textContent;
+    val.textContent = '✓ Copied!';
+    val.style.color = '#c9a84c';
+    setTimeout(function() {
+      val.textContent = orig;
+      val.style.color = '';
+    }, 1800);
+  });
+}
+
+/* ─── Scroll Reveal ─── */
+var obs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) {
+      e.target.classList.add('show');
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
+
+/* ─── Skill Bars ─── */
+var skillObs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.sk-fill').forEach(function(bar) {
+        setTimeout(function() {
+          bar.style.width = bar.getAttribute('data-w') + '%';
+        }, 250);
+      });
+      skillObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.2 });
+
+var sk = document.getElementById('skills');
+if (sk) skillObs.observe(sk);
+</script>
+</body>
+</html>
